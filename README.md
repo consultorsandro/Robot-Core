@@ -68,6 +68,8 @@ Run the tests:
 ctest -C Debug --output-on-failure
 ```
 
+See [Testing Robot Core](docs/testing/README.md) for the testing strategy and evidence policy.
+
 ## Project Structure
 
 ```text

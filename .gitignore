@@ -25,6 +25,8 @@ compile_commands.json
 
 # Testing
 Testing/
+!docs/testing/
+!docs/testing/**
 
 # OS generated files
 .DS_Store
