@@ -1,5 +1,7 @@
 #include "robot_core/position.hpp"
 
+#include <cmath>
+
 namespace robot_core
 {
 
@@ -23,6 +25,15 @@ Coordinate Position::y() const noexcept
 Coordinate Position::z() const noexcept
 {
     return z_;
+}
+
+Length Position::distance_to(const Position& other) const
+{
+    const double dx = other.x_.meters() - x_.meters();
+    const double dy = other.y_.meters() - y_.meters();
+    const double dz = other.z_.meters() - z_.meters();
+
+    return Length{std::hypot(dx, dy, dz)};
 }
 
 bool Position::operator==(const Position& other) const noexcept
