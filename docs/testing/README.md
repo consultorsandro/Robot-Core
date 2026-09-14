@@ -8,7 +8,7 @@ The root `CMakeLists.txt` explicitly includes `tests/length_test.cpp`, `tests/co
 
 `include(CTest)` provides the `BUILD_TESTING` option, which defaults to enabled. When enabled, CMake obtains GoogleTest v1.17.0 through `FetchContent`, with a pinned archive hash, and builds the test executable. `gtest_discover_tests(robot_core_tests)` registers individual GoogleTest cases with CTest. CMake builds the tests; CTest runs the registered runtime cases and reports their results.
 
-The current runtime tests cover construction, stored values, validation exceptions, and equality for the scalar types, including selected floating-point boundary cases. Position tests cover coordinate preservation, signed coordinates, the explicit origin, and component-wise equality and inequality.
+The current runtime tests cover construction, stored values, validation exceptions, and equality for the scalar types, including selected floating-point boundary cases. Position tests cover coordinate preservation, signed coordinates, the explicit origin, component-wise equality and inequality, and distance calculation (self, single-axis, 3D, negative coordinates, symmetry, and unrepresentable-result rejection).
 
 ## Windows workflow with MSVC
 
@@ -39,7 +39,7 @@ GoogleTest `TEST` cases execute after a successful build. Their assertions check
 
 Relevant development sessions must retain concise testing evidence: the scope checked, exact build and test commands, working directory and configuration, build result, runtime tests executed, passed and failed, and any relevant failure output. State explicitly when checks were not run. Keep compile-time checks distinct from runtime totals.
 
-Use `sessions/` for development-session reports when meaningful failures, diagnosis, corrections, or retests warrant a durable record. Routine successful verification can be retained in the development session's summary without creating a separate report. The directory initially contains only a Git placeholder.
+Use `sessions/` for development-session reports when meaningful failures, diagnosis, corrections, or retests warrant a durable record. Routine successful verification can be retained in the development session's summary without creating a separate report. The [Position distance session](sessions/2026-09-14-position-distance-to-red.md) records the initial RED failure and subsequent GREEN verification.
 
 When a failure occurs, preserve the failing test or build step, the relevant diagnostic excerpt, the diagnosis (including unresolved uncertainty), any correction, and the exact retest commands and results. Retain the initial failure alongside the retest outcome so the sequence remains understandable. Avoid copying full terminal logs when short excerpts provide the necessary evidence.
 

@@ -18,7 +18,7 @@ The current version establishes the initial CMake-based project structure and im
 - `robot_core` static library
 - Validated `Length` domain type
 - Validated signed spatial `Coordinate` domain type
-- Three-dimensional Cartesian `Position` domain type composed of three Coordinates
+- Three-dimensional Cartesian `Position` domain type composed of three Coordinates, with Euclidean distance calculation returning `Length`
 - GoogleTest unit tests registered with CTest
 - Microsoft Visual C++ compiler support
 - Initial executable application
