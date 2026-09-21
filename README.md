@@ -9,7 +9,9 @@ This project is part of my long-term development roadmap toward becoming a Robot
 **Version:** 0.1.0  
 **Status:** Initial development
 
-The current version establishes the initial CMake-based project structure and implements the `Length`, `Coordinate`, and `Position` domain types.
+The current version establishes the initial CMake-based project structure and implements the `Length`, `Coordinate`, `Position`, and `Displacement` domain types.
+
+See [architecture baseline v1.3](docs/architecture/robot-core-architecture-baseline-v1.3.md) for the current spatial contracts and [Phase 04.4 continuation](docs/development/04.4-continuation.md) for implementation status and verification evidence.
 
 ## Current Features
 
@@ -18,7 +20,8 @@ The current version establishes the initial CMake-based project structure and im
 - `robot_core` static library
 - Validated `Length` domain type
 - Validated signed spatial `Coordinate` domain type
-- Three-dimensional Cartesian `Position` domain type composed of three Coordinates, with Euclidean distance calculation returning `Length`
+- Three-dimensional Cartesian `Position` domain type composed of three Coordinates, with `distance_to()` returning non-negative scalar separation as `Length` and `displacement_to()` returning signed Cartesian differences as `Displacement`
+- Independent `Displacement` domain type with three finite signed components in meters, representing a spatial difference within the same fixed World Frame
 - GoogleTest unit tests registered with CTest
 - Microsoft Visual C++ compiler support
 - Initial executable application
@@ -82,21 +85,32 @@ robot-core/
 ├── include/
 │   └── robot_core/
 │       ├── coordinate.hpp
+│       ├── displacement.hpp
 │       ├── length.hpp
 │       └── position.hpp
 ├── src/
 │   ├── coordinate.cpp
+│   ├── displacement.cpp
 │   ├── length.cpp
 │   └── position.cpp
 ├── tests/
 │   ├── coordinate_test.cpp
+│   ├── displacement_test.cpp
 │   ├── length_test.cpp
 │   └── position_test.cpp
 └── docs/
-    └── architecture/
-        ├── robot-core-architecture-baseline.md
-        ├── robot-core-architecture-baseline-v1.1.md
-        └── robot-core-architecture-baseline-v1.2.md
+    ├── architecture/
+    │   ├── robot-core-architecture-baseline.md
+    │   ├── robot-core-architecture-baseline-v1.1.md
+    │   ├── robot-core-architecture-baseline-v1.2.md
+    │   └── robot-core-architecture-baseline-v1.3.md
+    ├── development/
+    │   ├── 04.3-continuation.md
+    │   └── 04.4-continuation.md
+    └── testing/
+        ├── README.md
+        └── sessions/
+            └── 2026-09-14-position-distance-to-red.md
 ```
 
 The build/ directory is generated locally and is intentionally excluded from version control.

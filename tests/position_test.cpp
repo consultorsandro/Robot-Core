@@ -149,5 +149,100 @@ TEST(PositionTest, DistanceUnrepresentableAsLengthIsRejected)
     EXPECT_THROW(static_cast<void>(first.distance_to(second)), std::invalid_argument);
 }
 
+TEST(PositionTest, DisplacementToSelfIsZero)
+{
+    const Position position{Coordinate{-1.0}, Coordinate{2.0}, Coordinate{3.0}};
+    const Displacement displacement = position.displacement_to(position);
+
+    EXPECT_EQ(displacement.dx_meters(), 0.0);
+    EXPECT_EQ(displacement.dy_meters(), 0.0);
+    EXPECT_EQ(displacement.dz_meters(), 0.0);
+}
+
+TEST(PositionTest, DisplacementSupportsPositiveDifferences)
+{
+    const Position current{Coordinate{-1.0}, Coordinate{-2.0}, Coordinate{-3.0}};
+    const Position target{Coordinate{1.0}, Coordinate{1.0}, Coordinate{3.0}};
+    const Displacement displacement = current.displacement_to(target);
+
+    EXPECT_EQ(displacement.dx_meters(), 2.0);
+    EXPECT_EQ(displacement.dy_meters(), 3.0);
+    EXPECT_EQ(displacement.dz_meters(), 6.0);
+}
+
+TEST(PositionTest, DisplacementSupportsNegativeDifferences)
+{
+    const Position current{Coordinate{1.0}, Coordinate{1.0}, Coordinate{3.0}};
+    const Position target{Coordinate{-1.0}, Coordinate{-2.0}, Coordinate{-3.0}};
+    const Displacement displacement = current.displacement_to(target);
+
+    EXPECT_EQ(displacement.dx_meters(), -2.0);
+    EXPECT_EQ(displacement.dy_meters(), -3.0);
+    EXPECT_EQ(displacement.dz_meters(), -6.0);
+}
+
+TEST(PositionTest, DisplacementSupportsMixedSignedDifferences)
+{
+    const Position current{Coordinate{5.0}, Coordinate{2.0}, Coordinate{1.0}};
+    const Position target{Coordinate{2.0}, Coordinate{6.0}, Coordinate{3.0}};
+    const Displacement displacement = current.displacement_to(target);
+
+    EXPECT_EQ(displacement.dx_meters(), -3.0);
+    EXPECT_EQ(displacement.dy_meters(), 4.0);
+    EXPECT_EQ(displacement.dz_meters(), 2.0);
+}
+
+TEST(PositionTest, ReversingDisplacementNegatesEachComponent)
+{
+    const Position first{Coordinate{5.0}, Coordinate{2.0}, Coordinate{1.0}};
+    const Position second{Coordinate{2.0}, Coordinate{6.0}, Coordinate{3.0}};
+    const Displacement forward = first.displacement_to(second);
+    const Displacement reverse = second.displacement_to(first);
+
+    EXPECT_EQ(reverse.dx_meters(), -forward.dx_meters());
+    EXPECT_EQ(reverse.dy_meters(), -forward.dy_meters());
+    EXPECT_EQ(reverse.dz_meters(), -forward.dz_meters());
+}
+
+TEST(PositionTest, DisplacementPreservesBothPositions)
+{
+    Position current{Coordinate{5.0}, Coordinate{2.0}, Coordinate{1.0}};
+    Position target{Coordinate{2.0}, Coordinate{6.0}, Coordinate{3.0}};
+    const Position original_current = current;
+    const Position original_target = target;
+
+    static_cast<void>(current.displacement_to(target));
+
+    EXPECT_EQ(current, original_current);
+    EXPECT_EQ(target, original_target);
+}
+
+TEST(PositionTest, DisplacementOverflowInAnyComponentIsRejected)
+{
+    const Coordinate minimum{std::numeric_limits<double>::lowest()};
+    const Coordinate maximum{std::numeric_limits<double>::max()};
+    const Coordinate zero{0.0};
+    const Position negative[] = {
+        Position{minimum, zero, zero},
+        Position{zero, minimum, zero},
+        Position{zero, zero, minimum}
+    };
+    const Position positive[] = {
+        Position{maximum, zero, zero},
+        Position{zero, maximum, zero},
+        Position{zero, zero, maximum}
+    };
+
+    for (int axis = 0; axis < 3; ++axis)
+    {
+        SCOPED_TRACE(axis);
+        // Valid endpoints overflow to positive or negative infinity on this axis.
+        EXPECT_THROW(static_cast<void>(negative[axis].displacement_to(positive[axis])),
+                     std::invalid_argument);
+        EXPECT_THROW(static_cast<void>(positive[axis].displacement_to(negative[axis])),
+                     std::invalid_argument);
+    }
+}
+
 } // namespace
 } // namespace robot_core

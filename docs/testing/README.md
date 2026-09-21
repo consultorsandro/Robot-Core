@@ -1,14 +1,18 @@
 # Testing Robot Core
 
-Automated tests verify the current domain contracts and help detect regressions as Robot Core evolves. The current suite consists of C++20 unit tests for `Length`, `Coordinate`, and `Position`, using GoogleTest and CTest.
+Automated tests verify the current domain contracts and help detect regressions as Robot Core evolves. The current suite consists of C++20 unit tests for `Length`, `Coordinate`, `Position`, and `Displacement`, using GoogleTest and CTest.
 
 ## Test sources and build integration
 
-The root `CMakeLists.txt` explicitly includes `tests/length_test.cpp`, `tests/coordinate_test.cpp`, and `tests/position_test.cpp` in the `robot_core_tests` executable. This target links the `robot_core` library and `GTest::gtest_main`.
+The root `CMakeLists.txt` explicitly includes `tests/length_test.cpp`, `tests/coordinate_test.cpp`, `tests/position_test.cpp`, and `tests/displacement_test.cpp` in the `robot_core_tests` executable. This target links the `robot_core` library and `GTest::gtest_main`.
 
 `include(CTest)` provides the `BUILD_TESTING` option, which defaults to enabled. When enabled, CMake obtains GoogleTest v1.17.0 through `FetchContent`, with a pinned archive hash, and builds the test executable. `gtest_discover_tests(robot_core_tests)` registers individual GoogleTest cases with CTest. CMake builds the tests; CTest runs the registered runtime cases and reports their results.
 
 The current runtime tests cover construction, stored values, validation exceptions, and equality for the scalar types, including selected floating-point boundary cases. Position tests cover coordinate preservation, signed coordinates, the explicit origin, component-wise equality and inequality, and distance calculation (self, single-axis, 3D, negative coordinates, symmetry, and unrepresentable-result rejection).
+
+Displacement tests cover positive, negative, zero, mixed-sign, negative-zero, finite-extreme, and signed-subnormal components, plus rejection of NaN and either infinity independently in each component. Position displacement tests cover self-displacement, positive/negative/mixed differences, reversal of direction, preservation of both endpoints, and overflow rejection on every axis in both directions. Overflow rejection comes from Displacement construction, with no duplicate Position validation.
+
+The Phase 04.4 suite contains **59 runtime cases**: 12 Length, 14 Coordinate, 23 Position (including seven displacement cases), and 10 Displacement. See the [Phase 04.4 closure](../development/04.4-continuation.md) for dated build and test evidence. Earlier 42-test reports remain historical records.
 
 ## Windows workflow with MSVC
 
@@ -31,7 +35,7 @@ The Visual Studio generator supports multiple configurations, so both commands e
 
 ## Compile-time checks and runtime tests
 
-The test source files use `static_assert` and type traits to check construction and conversion contracts. Position also checks that construction from three Coordinates is nonthrowing. A violated compile-time contract fails compilation; these assertions are not separate CTest cases and do not contribute to the runtime test count.
+The test source files use `static_assert` and type traits to check construction and conversion contracts. Position also checks that construction from three Coordinates is nonthrowing. Displacement checks its three-double construction, absence of default construction, potentially throwing constructor, and const observers returning double without throwing. A violated compile-time contract fails compilation; these assertions are not separate CTest cases and do not contribute to the runtime test count.
 
 GoogleTest `TEST` cases execute after a successful build. Their assertions check observable behavior, including returned values, comparisons, and expected exceptions. CTest reports each discovered case as a runtime test.
 
