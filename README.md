@@ -9,9 +9,9 @@ This project is part of my long-term development roadmap toward becoming a Robot
 **Version:** 0.1.0  
 **Status:** Initial development
 
-The current version establishes the initial CMake-based project structure and implements the `Length`, `Coordinate`, `Position`, and `Displacement` domain types.
+The current version establishes the initial CMake-based project structure and implements the `Length`, `Coordinate`, `Position`, `Displacement`, and `RobotState` domain types.
 
-See [architecture baseline v1.3](docs/architecture/robot-core-architecture-baseline-v1.3.md) for the current spatial contracts and [Phase 04.4 continuation](docs/development/04.4-continuation.md) for implementation status and verification evidence.
+See [architecture baseline v1.3](docs/architecture/robot-core-architecture-baseline-v1.3.md) for the current spatial contracts and [Phase 04.5 continuation](docs/development/04.5-continuation.md) for implementation status and verification evidence.
 
 ## Current Features
 
@@ -22,6 +22,7 @@ See [architecture baseline v1.3](docs/architecture/robot-core-architecture-basel
 - Validated signed spatial `Coordinate` domain type
 - Three-dimensional Cartesian `Position` domain type composed of three Coordinates, with `distance_to()` returning non-negative scalar separation as `Length` and `displacement_to()` returning signed Cartesian differences as `Displacement`
 - Independent `Displacement` domain type with three finite signed components in meters, representing a spatial difference within the same fixed World Frame
+- `RobotState` domain type preserving the externally determined operational condition and current `Position`
 - GoogleTest unit tests registered with CTest
 - Microsoft Visual C++ compiler support
 - Initial executable application
@@ -87,17 +88,20 @@ robot-core/
 │       ├── coordinate.hpp
 │       ├── displacement.hpp
 │       ├── length.hpp
-│       └── position.hpp
+│       ├── position.hpp
+│       └── robot_state.hpp
 ├── src/
 │   ├── coordinate.cpp
 │   ├── displacement.cpp
 │   ├── length.cpp
-│   └── position.cpp
+│   ├── position.cpp
+│   └── robot_state.cpp
 ├── tests/
 │   ├── coordinate_test.cpp
 │   ├── displacement_test.cpp
 │   ├── length_test.cpp
-│   └── position_test.cpp
+│   ├── position_test.cpp
+│   └── robot_state_test.cpp
 └── docs/
     ├── architecture/
     │   ├── robot-core-architecture-baseline.md
@@ -106,7 +110,8 @@ robot-core/
     │   └── robot-core-architecture-baseline-v1.3.md
     ├── development/
     │   ├── 04.3-continuation.md
-    │   └── 04.4-continuation.md
+    │   ├── 04.4-continuation.md
+    │   └── 04.5-continuation.md
     └── testing/
         ├── README.md
         └── sessions/
