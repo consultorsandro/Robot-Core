@@ -11,7 +11,7 @@ This project is part of my long-term development roadmap toward becoming a Robot
 
 The current version establishes the initial CMake-based project structure and implements the `Length`, `Coordinate`, `Position`, `Displacement`, `RobotState`, and `ControlObjective` domain types.
 
-See [architecture baseline v1.3](docs/architecture/robot-core-architecture-baseline-v1.3.md) for the current spatial contracts and [Phase 04.5 continuation](docs/development/04.5-continuation.md) for implementation status and verification evidence.
+See [architecture baseline v1.3](docs/architecture/robot-core-architecture-baseline-v1.3.md) for the current spatial contracts, [Phase 04.5 continuation](docs/development/04.5-continuation.md) for implementation status and verification evidence, and [development documentation governance](docs/development/README.md) for the canonical documentation map and phase-record policy.
 
 ## Current Features
 
