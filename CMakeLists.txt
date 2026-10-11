@@ -16,6 +16,7 @@ add_library(robot_core STATIC
     src/position.cpp
     src/displacement.cpp
     src/robot_state.cpp
+    src/control_objective.cpp
 )
 target_include_directories(robot_core PUBLIC
     "${CMAKE_CURRENT_SOURCE_DIR}/include"
@@ -51,6 +52,7 @@ if(BUILD_TESTING)
         tests/position_test.cpp
         tests/displacement_test.cpp
         tests/robot_state_test.cpp
+        tests/control_objective_test.cpp
     )
     target_link_libraries(robot_core_tests PRIVATE robot_core GTest::gtest_main)
 

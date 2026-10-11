@@ -9,7 +9,7 @@ This project is part of my long-term development roadmap toward becoming a Robot
 **Version:** 0.1.0  
 **Status:** Initial development
 
-The current version establishes the initial CMake-based project structure and implements the `Length`, `Coordinate`, `Position`, `Displacement`, and `RobotState` domain types.
+The current version establishes the initial CMake-based project structure and implements the `Length`, `Coordinate`, `Position`, `Displacement`, `RobotState`, and `ControlObjective` domain types.
 
 See [architecture baseline v1.3](docs/architecture/robot-core-architecture-baseline-v1.3.md) for the current spatial contracts and [Phase 04.5 continuation](docs/development/04.5-continuation.md) for implementation status and verification evidence.
 
@@ -23,6 +23,7 @@ See [architecture baseline v1.3](docs/architecture/robot-core-architecture-basel
 - Three-dimensional Cartesian `Position` domain type composed of three Coordinates, with `distance_to()` returning non-negative scalar separation as `Length` and `displacement_to()` returning signed Cartesian differences as `Displacement`
 - Independent `Displacement` domain type with three finite signed components in meters, representing a spatial difference within the same fixed World Frame
 - `RobotState` domain type preserving the externally determined operational condition and current `Position`
+- `ControlObjective` domain type explicitly representing either no active objective or a target `Position`
 - GoogleTest unit tests registered with CTest
 - Microsoft Visual C++ compiler support
 - Initial executable application
@@ -86,18 +87,21 @@ robot-core/
 ├── include/
 │   └── robot_core/
 │       ├── coordinate.hpp
+│       ├── control_objective.hpp
 │       ├── displacement.hpp
 │       ├── length.hpp
 │       ├── position.hpp
 │       └── robot_state.hpp
 ├── src/
 │   ├── coordinate.cpp
+│   ├── control_objective.cpp
 │   ├── displacement.cpp
 │   ├── length.cpp
 │   ├── position.cpp
 │   └── robot_state.cpp
 ├── tests/
 │   ├── coordinate_test.cpp
+│   ├── control_objective_test.cpp
 │   ├── displacement_test.cpp
 │   ├── length_test.cpp
 │   ├── position_test.cpp
