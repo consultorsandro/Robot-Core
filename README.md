@@ -9,9 +9,9 @@ This project is part of my long-term development roadmap toward becoming a Robot
 **Version:** 0.1.0  
 **Status:** Initial development
 
-The current version establishes the initial CMake-based project structure and implements the `Length`, `Coordinate`, `Position`, `Displacement`, `RobotState`, and `ControlObjective` domain types.
+The current version establishes the initial CMake-based project structure and implements the `Length`, `Coordinate`, `Position`, `Displacement`, `RobotState`, `ControlObjective`, and `RobotCommand` domain types.
 
-See [architecture baseline v1.3](docs/architecture/robot-core-architecture-baseline-v1.3.md) for the current spatial contracts, [Phase 04.5 continuation](docs/development/04.5-continuation.md) for implementation status and verification evidence, and [development documentation governance](docs/development/README.md) for the canonical documentation map and phase-record policy.
+See [architecture baseline v1.3](docs/architecture/robot-core-architecture-baseline-v1.3.md) for the current spatial contracts, [Phase 04.6 continuation](docs/development/phase-04.06-continuation.md) for current implementation status and verification evidence, and [development documentation governance](docs/development/README.md) for the canonical documentation map and phase-record policy.
 
 ## Current Features
 
@@ -24,6 +24,7 @@ See [architecture baseline v1.3](docs/architecture/robot-core-architecture-basel
 - Independent `Displacement` domain type with three finite signed components in meters, representing a spatial difference within the same fixed World Frame
 - `RobotState` domain type preserving the externally determined operational condition and current `Position`
 - `ControlObjective` domain type explicitly representing either no active objective or a target `Position`
+- Strongly typed `RobotCommand` domain enum representing the abstract control intentions `wait`, `stop`, and `move`
 - GoogleTest unit tests registered with CTest
 - Microsoft Visual C++ compiler support
 - Initial executable application
@@ -91,6 +92,7 @@ robot-core/
 │       ├── displacement.hpp
 │       ├── length.hpp
 │       ├── position.hpp
+│       ├── robot_command.hpp
 │       └── robot_state.hpp
 ├── src/
 │   ├── coordinate.cpp
@@ -105,6 +107,7 @@ robot-core/
 │   ├── displacement_test.cpp
 │   ├── length_test.cpp
 │   ├── position_test.cpp
+│   ├── robot_command_test.cpp
 │   └── robot_state_test.cpp
 └── docs/
     ├── architecture/

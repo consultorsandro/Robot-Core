@@ -95,7 +95,7 @@ If the user also requests the history of the chat, create a **separate** record 
 
 At the start of the next chat, recheck the repository. Never assume that the previous snapshot still describes the current working tree, remote state, build, or test suite.
 
-## 9. Current documentation map (2026-10-11 audit)
+## 9. Current documentation map
 
 | Area | Current source | Interpretation |
 | --- | --- | --- |
@@ -106,7 +106,8 @@ At the start of the next chat, recheck the repository. Never assume that the pre
 | Phase 04.04 | [`04.4-continuation.md`](04.4-continuation.md) | Existing tracked implementation record |
 | Phase 04.05 | [`04.5-continuation.md`](04.5-continuation.md) | Existing tracked implementation record |
 | Phase 04.05 closure | [`phase-04.05-closure.md`](phase-04.05-closure.md) | Proposed canonical Markdown transcription of the supplied handoff |
-| Phase 04.06 | [`phase-04.06-plan.md`](phase-04.06-plan.md) | Proposed plan; design not yet approved |
+| Phase 04.06 plan | [`phase-04.06-plan.md`](phase-04.06-plan.md) | Historical planning record; the RobotCommand contract was subsequently approved and implemented |
+| Phase 04.06 continuation | [`phase-04.06-continuation.md`](phase-04.06-continuation.md) | Current RobotCommand implementation and verification record; broader Phase 04.6 work remains open |
 | Test policy | [`../testing/README.md`](../testing/README.md) | Existing tracked testing guidance |
 
 The documentation audit also found these **untracked** local artifacts:
