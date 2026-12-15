@@ -53,6 +53,7 @@ if(BUILD_TESTING)
         tests/displacement_test.cpp
         tests/robot_state_test.cpp
         tests/control_objective_test.cpp
+        tests/robot_command_test.cpp
     )
     target_link_libraries(robot_core_tests PRIVATE robot_core GTest::gtest_main)
 
