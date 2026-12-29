@@ -41,3 +41,18 @@
 ## 8. Sources and historical integrity
 
 [State which chat transcript, files, handoffs, and Git evidence support the narrative. If the chronology was user-approved, record the approval. Do not invent quotations, dates, or decisions.]
+
+## Mandatory closure and handoff audit
+
+**Default status — Blocked.** Follow the [governance policy](../README.md). Record evidence for each item before declaring chat closure or issuing a handoff. A chat ending does not complete an architectural phase.
+
+- [ ] Audit every session change, including untracked material and exclusions.
+- [ ] Audit the active local repository. Record branch, full HEAD, upstream, staged and unstaged changes.
+- [ ] Verify the independent DEV Git backup. Record storage independence, integrity check, branch and full commit ID.
+- [ ] Preserve required working-state records separately. Verify manifests, file hashes and patches.
+- [ ] Query the live GitHub branch and full commit ID independently of local tracking.
+- [ ] Record explicit developer authorization for required publication before publishing.
+- [ ] Synchronize approved committed history. Recheck and record matching full commit IDs for the active local, independent DEV and live GitHub branches.
+- [ ] Resolve all audit findings and record evidence of resolution.
+
+Keep closure and handoff blocked while any item is outstanding, including missing required publication authorization or incomplete synchronization. Record phase acceptance separately.

@@ -1,7 +1,7 @@
 # Phase NN.NN — Closure and handoff
 
 **Project:** [PROJECT NAME]
-**Phase status:** [Closed / Partial / Suspended]
+**Phase status:** [Active / Partial / Suspended / Closed after separate acceptance]
 **Snapshot date:** [YYYY-MM-DD, timezone if significant]
 **Document status:** [Proposed / Current / Historical]
 **Canonical development record:** [relative Markdown link]
@@ -47,6 +47,9 @@ If verification was not performed, explicitly state `Not verified in this phase/
 | Working-tree changes | [ ] |
 | Untracked files and exclusion decisions | [ ] |
 | Upstream local reference | [ ] |
+| Independent DEV branch, full commit ID and integrity evidence | [ ] |
+| Verified working-state records | [ ] |
+| Live GitHub branch and full commit ID | [ ] |
 | Remote publication verified | [Yes / No / Not checked] |
 
 Never infer live remote state from a local tracking reference without a relevant network check.
@@ -84,3 +87,18 @@ Never infer live remote state from a local tracking reference without a relevant
 **Author/reviewer:** [ ]
 **Date of approval:** [ ]
 **Amendment policy:** [append a dated correction; do not silently rewrite verified historical facts]
+
+## Mandatory closure and handoff audit
+
+**Default status — Blocked.** Follow the [governance policy](../README.md). Record evidence for each item before declaring chat closure or issuing a handoff. A chat ending does not complete an architectural phase.
+
+- [ ] Audit every session change, including untracked material and exclusions.
+- [ ] Audit the active local repository. Record branch, full HEAD, upstream, staged and unstaged changes.
+- [ ] Verify the independent DEV Git backup. Record storage independence, integrity check, branch and full commit ID.
+- [ ] Preserve required working-state records separately. Verify manifests, file hashes and patches.
+- [ ] Query the live GitHub branch and full commit ID independently of local tracking.
+- [ ] Record explicit developer authorization for required publication before publishing.
+- [ ] Synchronize approved committed history. Recheck and record matching full commit IDs for the active local, independent DEV and live GitHub branches.
+- [ ] Resolve all audit findings and record evidence of resolution.
+
+Keep closure and handoff blocked while any item is outstanding, including missing required publication authorization or incomplete synchronization. Record phase acceptance separately.

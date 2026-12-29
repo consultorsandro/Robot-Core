@@ -3,7 +3,9 @@
 **Project:** Robot Core
 **Phase status:** Closed (historical snapshot)
 **Snapshot date:** 2026-10-11
-**Document status:** Proposed canonical Markdown record, pending repository review
+**Document status:** Canonical historical technical record accepted by the project owner on 2026-12-28
+
+**Successor:** [Phase 04.06 implementation record](phase-04.06-continuation.md) documents the later RobotCommand decision.
 **Source:** Supplied `Robot_Core_Phase_04.5_Closure_and_04.6_Continuation.docx`
 **Implementation record:** [`04.5-continuation.md`](04.5-continuation.md)
 **Related next-phase plan:** [`phase-04.06-plan.md`](phase-04.06-plan.md)
@@ -37,6 +39,8 @@ RobotState
 
 - `NoObjective`, containing no target; or
 - `ReachTargetPosition`, containing exactly one `Position` target.
+
+An explicit no-objective value keeps the absence of a goal distinct from a missing object or null pointer. A sentinel position would give an otherwise valid location a second meaning.
 
 The public API uses named factories, `kind() noexcept`, and `target_position()`. An encapsulated `std::variant` prevents publicly constructible invalid combinations. Calling `target_position()` when no target exists throws `std::logic_error` as API misuse. The type does not decide `WAIT`, `STOP`, or `MOVE`, nor does it determine whether a target has been reached.
 

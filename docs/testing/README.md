@@ -18,28 +18,47 @@ ControlObjective tests cover explicit no-objective and reach-target alternatives
 
 RobotCommand tests verify at compile time that `RobotCommand` is an enum and is not implicitly convertible to `int`. The runtime test uses all three enumerators and verifies that `wait`, `stop`, and `move` have distinct values.
 
-The Phase 04.5 suite contained **66 runtime cases, all passed**: 12 Length, 14 Coordinate, 23 Position (including seven displacement cases), 10 Displacement, 3 RobotState, and 4 ControlObjective. See the [Phase 04.5 continuation](../development/04.5-continuation.md) for that historical build and test evidence.
+The Phase 04.05 suite contained **66 runtime cases, all passed**: 12 Length, 14 Coordinate, 23 Position (including seven displacement cases), 10 Displacement, 3 RobotState, and 4 ControlObjective. See the [Phase 04.05 continuation](../development/04.5-continuation.md) for that historical build and test evidence.
 
-After the RobotCommand increment, the complete suite contained **67 runtime cases: 67 passed and 0 failed**. See the [Phase 04.6 continuation](../development/phase-04.06-continuation.md) for the implementation and verification record. The tests were run during implementation verification and were not rerun during the subsequent commit operation.
+After the RobotCommand increment, the complete suite contained **67 runtime cases: 67 passed and 0 failed**. See the [Phase 04.06 continuation](../development/phase-04.06-continuation.md) for the implementation and verification record. The tests were run during implementation verification and were not rerun during the subsequent commit operation.
+
+The [primary build restoration](sessions/2026-12-28-phase-04.06-build-environment-restoration.md) records a separate 2026-12-28 run at `dea137c` with 67 passes and zero failures in 2.65 seconds on Debug x64.
+
+## Engineering standards verification
+
+On 2026-12-28 the D-17 working tree based on `dea137c` built without compiler diagnostics in the restored primary build. CTest discovered 74 cases and reported **74 passed, 0 failed in 1.39 seconds**. The primary Debug build and CTest commands both exited successfully in that run. The original 67 cases remained green.
+
+- Position distinguishes adjacent coordinates exactly. Distance tests separate overflow of the final norm from component overflow and use a scaled 3-4-5 triangle to exercise a representable norm with unrepresentable squared components. `EXPECT_DOUBLE_EQ` allows rounding in that calculation only. It defines no Controller arrival rule.
+- RobotState retains its position when non-operational.
+- ControlObjective preserves the target through copy construction and assignment, including transitions to and from no objective. Both factories have compile-time `noexcept` checks. A reference from `target_position()` must not outlive its owner and may become invalid when the objective is replaced.
+
+## Clean multi-configuration verification
+
+Use the primary multi-configuration directory `build/` for routine Debug and Release work. The [secondary build retirement](sessions/2026-12-29-phase-04.06-clean-debug-release.md#retirement-follow-up) preserved the historical Length log in both archives.
+
+The [2026-12-29 session](sessions/2026-12-29-phase-04.06-clean-debug-release.md) verified 74 passes and zero failures per configuration in a fresh external MSVC x64 tree. Use the recorded commands for clean checks, including `--no-tests=error` to fail empty discovery. Both samples passed the startup check.
 
 ## Windows workflow with MSVC
 
-Use a Windows environment with CMake, CTest, and Visual Studio's MSVC C++ build tools available. The existing local build uses the Visual Studio 18 2026 generator. Initial configuration may need network access to fetch GoogleTest.
+Use a Windows environment with CMake, CTest, and Visual Studio's MSVC C++ build tools available. The project minimum is CMake 3.20, but the Visual Studio 18 2026 generator requires at least 4.2. This Debug x64 run used CMake 4.3.1-msvc1, MSVC 19.52.37029.0 and Windows SDK 10.0.26100.0. Other versions were not tested in this run. Initial configuration may need network access to fetch GoogleTest.
 
 From the repository root, configure a build directory using the Visual Studio/MSVC generator:
 
 ```powershell
-cmake -S . -B build -G "Visual Studio 18 2026" -DBUILD_TESTING=ON
+cmake -S . -B build -G "Visual Studio 18 2026" -A x64 -DBUILD_TESTING=ON
 ```
 
 For an existing configured MSVC build directory with testing enabled, build and run the complete suite from the repository root:
 
 ```powershell
 cmake --build build --config Debug
-ctest --test-dir build -C Debug --output-on-failure
+ctest --test-dir build -C Debug --output-on-failure --no-tests=error
+
+cmake --build build --config Release
+ctest --test-dir build -C Release --output-on-failure --no-tests=error
 ```
 
-The Visual Studio generator supports multiple configurations, so both commands explicitly select `Debug`. A successful build is required before interpreting test results as evidence for the current sources. These commands are equivalent to the root README's build and test commands executed from inside `build/`. Generated build artifacts and local CTest logs remain in the ignored build directory.
+Each recommended pair selects the same configuration for compilation and testing. The recorded Release run used the fresh external directory, not the retained primary build. A successful build is required before interpreting test results as evidence for the current sources. See the [project overview](../../README.md) for project context. Generated outputs and CTest logs remain in the ignored build directory.
 
 ## Compile-time checks and runtime tests
 

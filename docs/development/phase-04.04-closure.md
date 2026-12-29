@@ -4,7 +4,9 @@
 **Phase status:** Closed (historical snapshot)
 **Owner phase:** 04.04
 **Snapshot date:** 2026-09-21
-**Document status:** Proposed canonical Markdown record, pending repository review
+**Document status:** Canonical historical technical record accepted by the project owner on 2026-12-28
+
+**Successor:** [Phase 04.05 continuation](04.5-continuation.md) and [closure](phase-04.05-closure.md)
 **Implementation record:** [`04.4-continuation.md`](04.4-continuation.md)
 **Architecture supplement:** [`../architecture/robot-core-architecture-baseline-v1.3.md`](../architecture/robot-core-architecture-baseline-v1.3.md)
 **Documentation policy:** [`README.md`](README.md)
@@ -116,14 +118,7 @@ The recommended continuation was therefore Phase 04.05. This was an organization
 
 ## 9. Historical working responsibilities
 
-The handoff recorded a collaborative development model:
-
-- Robot Core work should emphasize architectural reasoning, robotics concepts, questions, glossary development, design review, and evidence review.
-- Codex serves as the coding, testing, and reporting platform.
-- ChatGPT serves as the technical mentor, architectural reviewer, prompt author, and report reviewer.
-- C++ concepts should be explained in depth when requested, without turning every increment into a mandatory manual implementation exercise.
-
-This working model is historical process context. It does not alter the architecture or authorize implementation.
+The handoff separated implementation, testing and reporting from architectural mentoring and evidence review. The team emphasized robotics concepts, terminology and design reasoning. This historical division of work conferred no implementation authority.
 
 ## 10. Restoration procedure
 
