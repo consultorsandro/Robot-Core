@@ -3,6 +3,7 @@
 
 #include <gtest/gtest.h>
 
+#include <cmath>
 #include <type_traits>
 #include <limits>
 #include <stdexcept>
@@ -94,6 +95,15 @@ TEST(PositionTest, PositionsDifferingOnlyInZCompareUnequal)
     EXPECT_TRUE(first != second);
 }
 
+TEST(PositionTest, AdjacentCoordinatesCompareUnequal)
+{
+    const Position first{Coordinate{1.0}, Coordinate{0.0}, Coordinate{0.0}};
+    const Position next{Coordinate{std::nextafter(1.0, 2.0)}, Coordinate{0.0}, Coordinate{0.0}};
+
+    EXPECT_FALSE(first == next);
+    EXPECT_NE(first, next);
+}
+
 TEST(PositionTest, DistanceToSelfIsZero)
 {
     const Position position{Coordinate{1.0}, Coordinate{2.0}, Coordinate{3.0}};
@@ -147,6 +157,25 @@ TEST(PositionTest, DistanceUnrepresentableAsLengthIsRejected)
 
     // Both endpoints are valid, but their distance exceeds the finite Length range.
     EXPECT_THROW(static_cast<void>(first.distance_to(second)), std::invalid_argument);
+}
+
+TEST(PositionTest, FiniteDifferencesCanOverflowDistance)
+{
+    const double maximum = std::numeric_limits<double>::max();
+    const Position origin{Coordinate{0.0}, Coordinate{0.0}, Coordinate{0.0}};
+    const Position far{Coordinate{maximum}, Coordinate{maximum}, Coordinate{0.0}};
+
+    EXPECT_THROW(static_cast<void>(origin.distance_to(far)), std::invalid_argument);
+}
+
+TEST(PositionTest, LargeRepresentableDistanceAvoidsIntermediateOverflow)
+{
+    // Scale a 3-4-5 triangle so the norm fits but the squared legs would not.
+    const double scale = std::numeric_limits<double>::max() / 8.0;
+    const Position origin{Coordinate{0.0}, Coordinate{0.0}, Coordinate{0.0}};
+    const Position far{Coordinate{3.0 * scale}, Coordinate{4.0 * scale}, Coordinate{0.0}};
+
+    EXPECT_DOUBLE_EQ(origin.distance_to(far).meters(), 5.0 * scale);
 }
 
 TEST(PositionTest, DisplacementToSelfIsZero)

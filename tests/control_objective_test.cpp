@@ -23,6 +23,8 @@ static_assert(std::is_same_v<decltype(std::declval<const ControlObjective&>().ki
 static_assert(std::is_same_v<decltype(
                                  std::declval<const ControlObjective&>().target_position()),
                              const Position&>);
+static_assert(noexcept(ControlObjective::none()));
+static_assert(noexcept(ControlObjective::reach_target(std::declval<Position>())));
 static_assert(noexcept(std::declval<const ControlObjective&>().kind()));
 static_assert(!noexcept(std::declval<const ControlObjective&>().target_position()));
 
@@ -44,6 +46,45 @@ TEST(ControlObjectiveTest, ReachTargetPreservesTargetPosition)
     const Position target{Coordinate{-1.0}, Coordinate{2.0}, Coordinate{-3.0}};
     const ControlObjective objective = ControlObjective::reach_target(target);
     EXPECT_EQ(objective.target_position(), target);
+}
+
+TEST(ControlObjectiveTest, CopyConstructionPreservesTarget)
+{
+    const Position target{Coordinate{1.0}, Coordinate{-2.0}, Coordinate{3.0}};
+    const ControlObjective original = ControlObjective::reach_target(target);
+    const ControlObjective copy{original};
+
+    ASSERT_EQ(copy.kind(), ControlObjective::Kind::reach_target_position);
+    EXPECT_EQ(copy.target_position(), target);
+}
+
+TEST(ControlObjectiveTest, CopyAssignmentReplacesExistingTarget)
+{
+    const Position target{Coordinate{1.0}, Coordinate{-2.0}, Coordinate{3.0}};
+    const ControlObjective original = ControlObjective::reach_target(target);
+    ControlObjective copy = ControlObjective::reach_target(
+        Position{Coordinate{0.0}, Coordinate{0.0}, Coordinate{0.0}});
+
+    copy = original;
+    ASSERT_EQ(copy.kind(), ControlObjective::Kind::reach_target_position);
+    EXPECT_EQ(copy.target_position(), target);
+}
+
+TEST(ControlObjectiveTest, CopyAssignmentSwitchesAlternativesInBothDirections)
+{
+    const Position target{Coordinate{1.0}, Coordinate{-2.0}, Coordinate{3.0}};
+    const ControlObjective active = ControlObjective::reach_target(target);
+    const ControlObjective inactive = ControlObjective::none();
+    ControlObjective objective = inactive;
+
+    objective = active;
+    ASSERT_EQ(objective.kind(), ControlObjective::Kind::reach_target_position);
+    EXPECT_EQ(objective.target_position(), target);
+
+    objective = inactive;
+    EXPECT_EQ(objective.kind(), ControlObjective::Kind::none);
+    EXPECT_THROW(static_cast<void>(objective.target_position()), std::logic_error);
+    EXPECT_EQ(active.target_position(), target);
 }
 
 TEST(ControlObjectiveTest, TargetPositionOnNoneThrowsLogicError)

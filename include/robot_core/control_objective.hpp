@@ -23,6 +23,8 @@ public:
     [[nodiscard]] Kind kind() const noexcept;
 
     // Throws std::logic_error when this objective has no target position.
+    // The reference must not outlive this ControlObjective. Replacing the
+    // stored objective may invalidate it. Copy the Position to retain it.
     [[nodiscard]] const Position& target_position() const;
 
 private:

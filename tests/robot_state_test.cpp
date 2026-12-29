@@ -36,6 +36,14 @@ TEST(RobotStateTest, OperationalConditionIsPreservedWhenFalse)
     EXPECT_FALSE(state.is_operational());
 }
 
+TEST(RobotStateTest, NonOperationalStateRetainsPosition)
+{
+    const Position position{Coordinate{-1.0}, Coordinate{2.0}, Coordinate{-3.0}};
+    const RobotState state{false, position};
+
+    EXPECT_EQ(state.position(), position);
+}
+
 TEST(RobotStateTest, PositionIsPreserved)
 {
     const Position position{Coordinate{-1.0}, Coordinate{2.0}, Coordinate{-3.0}};
