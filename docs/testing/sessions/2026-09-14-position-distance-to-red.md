@@ -19,7 +19,7 @@ These six runtime cases exercise public behavior through const Positions. Expect
 
 ## Commands and observed result
 
-Working directory: `C:\Users\Meu Computador\Documents\Robotics\Robot-Core`. Used the existing configured MSVC build directory, Debug configuration.
+Working directory: repository root. Used the existing configured MSVC build directory, Debug configuration.
 
 Exact build command attempted:
 
