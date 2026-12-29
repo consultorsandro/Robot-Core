@@ -1,158 +1,55 @@
 # Robot Core
 
-A C++ robotics software project focused on building a modular and testable software foundation for robotic systems.
+Robot Core is an early-stage C++20 library for representing robot state, spatial relationships and control intent independently of hardware. Version 0.1.0 provides domain types and automated tests. The sample application prints an initialization message. It does not run a control cycle.
 
-This project is part of my long-term development roadmap toward becoming a Robotics Software Engineer, with an emphasis on modern C++, software architecture, testing, simulation, and robotics-oriented development practices.
+## Implemented foundations
 
-## Project Status
+| Domain | Current behavior |
+| --- | --- |
+| Spatial values | `Length` represents finite non-negative meters. `Coordinate` represents a finite signed location on a fixed World Frame axis. |
+| Spatial relationships | A three-coordinate `Position` exposes scalar separation through `distance_to()` and signed Cartesian differences through `displacement_to()`, which returns a `Displacement`. |
+| State and objective | `RobotState` stores externally determined operational status and position. `ControlObjective` represents either no active objective or a target position. |
+| Command | `RobotCommand` expresses `wait`, `stop` or `move`. It carries no execution parameters. |
 
-**Version:** 0.1.0  
-**Status:** Initial development
+## Build and test on Windows
 
-The current version establishes the initial CMake-based project structure and implements the `Length`, `Coordinate`, `Position`, `Displacement`, `RobotState`, `ControlObjective`, and `RobotCommand` domain types.
+The project declares CMake 3.20 as its minimum. The [Visual Studio 18 2026 generator](https://cmake.org/cmake/help/latest/generator/Visual%20Studio%2018%202026.html) requires CMake 4.2 or newer, MSVC C++ tools and a Windows SDK. Local verification used CMake 4.3.1-msvc1. Other CMake releases remain unverified. Run these commands from the repository root. Initial configuration may require network access for the pinned GoogleTest 1.17.0 archive.
 
-See [architecture baseline v1.3](docs/architecture/robot-core-architecture-baseline-v1.3.md) for the current spatial contracts, [Phase 04.6 continuation](docs/development/phase-04.06-continuation.md) for current implementation status and verification evidence, and [development documentation governance](docs/development/README.md) for the canonical documentation map and phase-record policy.
+```powershell
+cmake -S . -B build -G "Visual Studio 18 2026" -A x64 -DBUILD_TESTING=ON
+cmake --build build --config Debug
+ctest --test-dir build -C Debug --output-on-failure --no-tests=error
 
-## Current Features
-
-- C++20 project configuration
-- CMake-based build system
-- `robot_core` static library
-- Validated `Length` domain type
-- Validated signed spatial `Coordinate` domain type
-- Three-dimensional Cartesian `Position` domain type composed of three Coordinates, with `distance_to()` returning non-negative scalar separation as `Length` and `displacement_to()` returning signed Cartesian differences as `Displacement`
-- Independent `Displacement` domain type with three finite signed components in meters, representing a spatial difference within the same fixed World Frame
-- `RobotState` domain type preserving the externally determined operational condition and current `Position`
-- `ControlObjective` domain type explicitly representing either no active objective or a target `Position`
-- Strongly typed `RobotCommand` domain enum representing the abstract control intentions `wait`, `stop`, and `move`
-- GoogleTest unit tests registered with CTest
-- Microsoft Visual C++ compiler support
-- Initial executable application
-- Git version control
-- Automated build artifact exclusion through `.gitignore`
-
-## Technologies
-
-- C++20
-- CMake
-- MSVC
-- Git
-- GitHub
-
-## Build
-
-The project uses CMake as its build system.
-
-Create a build directory:
-
-```text
-mkdir build
-cd build
+cmake --build build --config Release
+ctest --test-dir build -C Release --output-on-failure --no-tests=error
 ```
 
-Configure the project:
+Run each CTest command only after its matching build succeeds. These are recommended primary build commands. Release was verified in a fresh external directory. Launch the sample with `.\build\Debug\robot_core_app.exe`.
 
-```text
-cmake ..
-```
+**MSVC x64 verification** — The [clean build on 2026-12-29](docs/testing/sessions/2026-12-29-phase-04.06-clean-debug-release.md) passed all 74 runtime tests in both Debug and Release. Earlier on 2026-12-28, the [primary build restoration](docs/testing/sessions/2026-12-28-phase-04.06-build-environment-restoration.md) at `dea137c` passed all 67 runtime tests with zero failures on MSVC Debug x64. See the [testing guide](docs/testing/README.md) for coverage and evidence requirements.
 
-Build the project:
+## Repository guide
 
-```text
-cmake --build . --config Debug
-```
+| Path | Contents |
+| --- | --- |
+| [CMakeLists.txt](CMakeLists.txt) | Static library, application and test targets |
+| [app/](app/) | Sample executable |
+| [include/robot_core/](include/robot_core/) | Public C++ headers, including the header-only command enum |
+| [src/](src/) | Library implementations |
+| [tests/](tests/) | GoogleTest sources discovered by CTest |
+| [docs/architecture/](docs/architecture/) | Architecture baselines and spatial supplement |
+| [docs/development/](docs/development/README.md) | Governance, phase records and templates |
+| [docs/testing/](docs/testing/README.md) | Test strategy and session evidence |
 
-Run the application:
+[Baseline v1.2](docs/architecture/robot-core-architecture-baseline-v1.2.md) defines the initial components, responsibilities and ownership. [Supplement v1.3](docs/architecture/robot-core-architecture-baseline-v1.3.md) extends the spatial model. Their implementation status sections describe their original checkpoints. See the [active Phase 04.06 continuation](docs/development/phase-04.06-continuation.md) for subsequent work.
 
-```text
-Debug\robot_core_app.exe
-```
+## Roadmap
 
-Run the tests:
-
-```text
-ctest -C Debug --output-on-failure
-```
-
-See [Testing Robot Core](docs/testing/README.md) for the testing strategy and evidence policy.
-
-## Project Structure
-
-```text
-robot-core/
-├── CMakeLists.txt
-├── README.md
-├── .gitignore
-├── app/
-│   └── main.cpp
-├── include/
-│   └── robot_core/
-│       ├── coordinate.hpp
-│       ├── control_objective.hpp
-│       ├── displacement.hpp
-│       ├── length.hpp
-│       ├── position.hpp
-│       ├── robot_command.hpp
-│       └── robot_state.hpp
-├── src/
-│   ├── coordinate.cpp
-│   ├── control_objective.cpp
-│   ├── displacement.cpp
-│   ├── length.cpp
-│   ├── position.cpp
-│   └── robot_state.cpp
-├── tests/
-│   ├── coordinate_test.cpp
-│   ├── control_objective_test.cpp
-│   ├── displacement_test.cpp
-│   ├── length_test.cpp
-│   ├── position_test.cpp
-│   ├── robot_command_test.cpp
-│   └── robot_state_test.cpp
-└── docs/
-    ├── architecture/
-    │   ├── robot-core-architecture-baseline.md
-    │   ├── robot-core-architecture-baseline-v1.1.md
-    │   ├── robot-core-architecture-baseline-v1.2.md
-    │   └── robot-core-architecture-baseline-v1.3.md
-    ├── development/
-    │   ├── 04.3-continuation.md
-    │   ├── 04.4-continuation.md
-    │   └── 04.5-continuation.md
-    └── testing/
-        ├── README.md
-        └── sessions/
-            └── 2026-09-14-position-distance-to-red.md
-```
-
-The build/ directory is generated locally and is intentionally excluded from version control.
-
-# Roadmap
-
-The project will evolve incrementally toward a more realistic robotics software architecture.
-
-Planned areas include:
-
-Robot state management
-Object-oriented design
-Sensor abstraction
-Actuator abstraction
-Battery and power management
-Error handling
-Unit testing
-Simulation
-Telemetry
-Robotics-oriented software architecture
-Integration with robotics frameworks
-
-## Development Philosophy
-
-This project is developed incrementally, with emphasis on understanding the underlying engineering decisions rather than simply producing working code.
-
-The development process follows a cycle of:
-
-Design → Implement → Build → Test → Debug → Refactor → Document
+- **Completed foundations** — Seven domain types, a CMake build and automated contract tests.
+- **Current work** — [Independent recovery checks](docs/development/phase-04.06-continuation.md#independent-preservation-and-recovery) passed for the recorded checkpoint. The [approved decisions](docs/development/phase-04.06-continuation.md#decisions-approved-on-2026-12-28) cover identity privacy, documentation portability, licensing and historical cleanup, now complete. D-17 added Git and editor conventions and extended domain coverage. Publication requires separate authorization.
+- **Next architectural increment** — Review Controller decisions and their test requirements after regularization and final developer approval. The Controller, Actuator abstraction and RobotCore coordination remain unimplemented.
+- **Longer-term objectives** — Explore sensors, state estimation, power management, actuation, motion control, simulation, diagnostics, telemetry, error handling and safety-oriented software design. Integration tests and robotics framework integration will depend on concrete requirements.
 
 ## License
 
-License information will be added in a future release.
+Project-owned code is licensed under the [MIT License](LICENSE). Third-party dependencies retain their own licenses, including GoogleTest v1.17.0 under the BSD 3-Clause License.
